@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data Undangan Digital Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #a8dadc;
+            --accent-color: #457b9d;
+            --bg-color: #f1f4f9;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .section-title {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 25px 0 15px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width { grid-column: span 2; }
+
+        label { font-size: 0.85rem; margin-bottom: 5px; font-weight: 600; }
+
+        input, textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        .preview-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #25d366;
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover { background-color: #128c7e; }
+
+        @media (max-width: 600px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>SILAHKAN ISI FORMAT DATA DENGAN BENAR</h2>
+    
+    <div class="section-title">💍 Data Mempelai</div>
+    <div class="grid-container">
+        <div class="form-group"><label>Nama Pria</label><input type="text" id="namaPria"></div>
+        <div class="form-group"><label>Panggilan Pria</label><input type="text" id="panggilanPria"></div>
+        <div class="form-group"><label>Nama Wanita</label><input type="text" id="namaWanita"></div>
+        <div class="form-group"><label>Panggilan Wanita</label><input type="text" id="panggilanWanita"></div>
+    </div>
+
+    <div class="section-title">👨‍👩‍👧‍👦 Data Keluarga</div>
+    <div class="grid-container">
+        <div class="form-group"><label>Orang Tua Pria</label><input type="text" id="ortuPria"></div>
+        <div class="form-group"><label>Orang Tua Wanita</label><input type="text" id="ortuWanita"></div>
+        <div class="form-group full-width"><label>Nama Orang Tua Pemilik Acara (Shohibul Hajat)</label><input type="text" id="ortuHajat"></div>
+    </div>
+
+    <div class="section-title">📷 Unggah Foto</div>
+    <div class="grid-container">
+        <div class="form-group upload-area">
+            <label>Foto Calon Pengantin</label>
+            <input type="file" id="fotoPengantin" accept="image/*" onchange="previewImage(event, 'p1')">
+            <img id="p1" class="preview-img">
+        </div>
+        <div class="form-group upload-area">
+            <label>Foto Orang Tua (Pemilik Acara)</label>
+            <input type="file" id="fotoOrtu" accept="image/*" onchange="previewImage(event, 'p2')">
+            <img id="p2" class="preview-img">
+        </div>
+    </div>
+
+    <div class="section-title">📅 Waktu & Tempat</div>
+    <div class="grid-container">
+        <div class="form-group"><label>Hari/Tgl Akad</label><input type="text" id="tglAkad"></div>
+        <div class="form-group"><label>Lokasi Akad</label><input type="text" id="lokasiAkad"></div>
+        <div class="form-group"><label>Hari/Tgl Resepsi</label><input type="text" id="tglResepsi"></div>
+        <div class="form-group"><label>Lokasi Resepsi</label><input type="text" id="lokasiResepsi"></div>
+    </div>
+
+    <div class="section-title">🎶 Hiburan & Tambahan</div>
+    <div class="grid-container">
+        <div class="form-group full-width">
+            <label>Hiburan</label>
+            <input type="text" id="hiburan" placeholder="Kosongkan jika tidak ada">
+        </div>
+        <div class="form-group full-width">
+            <label>Turut Mengundang </label>
+            <textarea id="turutMengundang" placeholder="CONTOH : SIPOLAN - KEPALA DESA INDONESIA"></textarea>
+        </div>
+    </div>
+
+    <button class="btn-submit" onclick="sendToWhatsApp()">Kirim Data ke WhatsApp</button>
+</div>
+
+<script>
+    // Fungsi Preview Gambar
+    function previewImage(event, id) {
+        const reader = new FileReader();
+        reader.onload = function(){
+            const output = document.getElementById(id);
+            output.src = reader.result;
+            output.style.display = 'block';
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function sendToWhatsApp() {
+        const phone = "6282149849247"; // GANTI NOMOR ANDA
+
+        const val = (id) => document.getElementById(id).value.trim();
+        const hiburan = val('hiburan') === "" ? "-" : val('hiburan');
+
+        // Logika Foto (Cek apakah sudah upload)
+        const foto1 = document.getElementById('fotoPengantin').files.length > 0 ? "✅ Sudah Terlampir" : "❌ Belum Ada";
+        const foto2 = document.getElementById('fotoOrtu').files.length > 0 ? "✅ Sudah Terlampir" : "❌ Belum Ada";
+
+        // Logika Turut Mengundang
+        let turutInput = val('turutMengundang');
+        let daftarTurut = "";
+        let arrayNama = turutInput.split(/[\n,]+/).map(item => item.trim()).filter(item => item !== "");
+        
+        arrayNama.forEach((nama, index) => {
+            daftarTurut += `${index + 1}. ${nama}%0A`;
+        });
+        daftarTurut += `${arrayNama.length + 1}. Dan segenap panitia`;
+
+        const message = `*DATA UNDANGAN BARU*%0A` +
+                        `----------------------------%0A` +
+                        `*📸 STATUS FOTO*%0A` +
+                        `- Foto Pengantin: ${foto1}%0A` +
+                        `- Foto Ortu: ${foto2}%0A` +
+                        `_(Mohon kirim foto manual setelah pesan ini)_%0A%0A` +
+                        `*💍 MEMPELAI*%0A` +
+                        `- Pria: ${val('namaPria')} (${val('panggilanPria')})%0A` +
+                        `- Wanita: ${val('namaWanita')} (${val('panggilanWanita')})%0A%0A` +
+                        `*👨‍👩‍👧‍👦 KELUARGA*%0A` +
+                        `- Ortu Pria: ${val('ortuPria')}%0A` +
+                        `- Ortu Wanita: ${val('ortuWanita')}%0A` +
+                        `- Penyelenggara: ${val('ortuHajat')}%0A%0A` +
+                        `*📅 ACARA*%0A` +
+                        `- Akad: ${val('tglAkad')} (${val('lokasiAkad')})%0A` +
+                        `- Resepsi: ${val('tglResepsi')} (${val('lokasiResepsi')})%0A%0A` +
+                        `*🎶 HIBURAN*%0A` +
+                        `- ${hiburan}%0A%0A` +
+                        `*👥 TURUT MENGUNDANG*%0A` +
+                        `${daftarTurut}`;
+
+        window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${message}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
